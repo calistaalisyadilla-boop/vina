@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitSnap</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: #f5f5f5;
+        }
+
+        /* navbar */
+        .navbar{
+            background-color: cornflowerblue;
+            padding: 15px;
+        }
+
+        .navbar-brand,
+        .nav-link{
+            color: white !important;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        /* content */
+        .main{
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .kotak{
+            width: 850px;
+            max-width: 90%;
+            background: #aee6ff;
+            padding: 35px;
+            border-radius: 12px;
+        }
+
+        .card{
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 40px;
+            color: #222;
+        }
+
+        .welcome{
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 20px;
+            color: #444;
+        }
+
+        .input-box{
+            margin-bottom: 30px;
+        }
+
+        .input-box label{
+            display: block;
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .input-box input{
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 30px;
+            background: #f7f7f7;
+            font-size: 18px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.08);
+        }
+
+        .btn{
+            width: 320px;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #4ea8ff;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+
+        .btn:hover{
+            background: #2d8fff;
+        }
+
+        .hasil{
+            margin-top: 30px;
+            text-align: center;
+            font-size: 24px;
+            color: #222;
+        }
+
+        .tabel{
+            margin-top: 30px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .tabel th,
+        .tabel td{
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .tabel th{
+            background: #4ea8ff;
+            color: white;
+        }
+
+        footer{
+            background-color: cornflowerblue;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media(max-width:768px){
+
+    h1{
+        font-size: 28px;
+    }
+
+    .btn{
+        width: 100%;
+        font-size: 20px;
+    }
+
+    .card{
+        padding: 25px;
+    }
+
+    .input-box input{
+        padding: 14px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+<!-- navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="index.html">
+            FitSnap
+        </a>
+
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="index.html">
+                Logout
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- content -->
+
+ <h1>Halo Selamat Datang</h1>
+
+    <p class="welcome">
+    Anda berhasil login sebagai <b>user</b>
+    </p>
+
+
+<section class="main">
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="input-box">
+                <label>Tinggi Badan</label>
+                <input type="number" id="tinggi" placeholder="Masukan Tinggi Badan">
+            </div>
+
+            <div class="input-box">
+                <label>Berat Badan</label>
+                <input type="number" id="berat" placeholder="Masukan Berat Badan">
+            </div>
+
+            <div class="hasil" id="hasil"></div>
+
+                <button class="btn" onclick="hitungBMI()">
+    Hitung BMI
+</button>
+
+            <button class="btn" onclick="cekRiwayat()">
+    Lihat Riwayat
+</button>  
+            <table class="tabel">
+                <tr>
+                    <th>BMI</th>
+                    <th>Kategori</th>
+                </tr>
+
+                <tr>
+                   <td>18.5</td>
+                    <td>Kurus</td>
+                </tr>
+
+                <tr>
+                    <td>18.5 - 24.9</td>
+                    <td>Normal</td>
+                </tr>
+
+                <tr>
+                    <td>25 - 29.9</td>
+                    <td>Overweight</td>
+                </tr>
+
+                <tr>
+                    <td>30</td>
+                    <td>Obesitas</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- footer -->
+<footer>
+    <p>&copy; calista</p>
+    <p>SMK DINAMIKA PEMBANGUNAN 2 JAKARTA</p>
+</footer>
+
+<script>
+
+    function hitungBMI(){
+
+    let tinggi = document.getElementById("tinggi").value;
+    let berat = document.getElementById("berat").value;
+
+
+    // cek input kosong
+    if(tinggi == "" || berat == ""){
+
+        alert("Isi dulu ya berat dan tinggi badannya");
+
+        return;
+    }
+
+    tinggi = tinggi / 100;
+
+    let bmi = berat / (tinggi * tinggi);
+
+    let kategori = "";
+
+    if(bmi < 18.5){
+        kategori = "Kurus";
+    }
+    else if(bmi >= 18.5 && bmi <= 24.9){
+        kategori = "Normal";
+    }
+    else if(bmi >= 25 && bmi <= 29.9){
+        kategori = "Overweight";
+    }
+    else{
+        kategori = "Obesitas";
+    }
+
+    document.getElementById("hasil").innerHTML =
+    "BMI Kamu : <b>" + bmi.toFixed(1) + "</b> (" + kategori + ")";
+
+    
+    // simpan ke local storage
+    let data = {
+        tinggi: tinggi * 100,
+        berat: berat,
+        bmi: bmi.toFixed(1),
+        kategori: kategori
+    };
+
+    localStorage.setItem("riwayatBMI", JSON.stringify(data));
+
+}
+    function cekRiwayat(){
+
+    let tinggi = document.getElementById("tinggi").value;
+    let berat = document.getElementById("berat").value;
+
+    if(tinggi == "" || berat == ""){
+
+        alert("Isi dulu ya berat dan tinggi badannya");
+
+    }
+    else{
+
+        window.location.href = "riwayat.html";
+
+    }
+
+}
+
+</script>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
